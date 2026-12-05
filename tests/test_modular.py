@@ -42,6 +42,16 @@ class TestGridfinity:
         assert size(without_lip) == (83.5, 41.5, 21.0)
         assert size(with_lip) == (83.5, 41.5, 21.0 + 4.2)
 
+    def test_multi_cell_bin_floor_has_no_slit_between_feet(self):
+        # 隣り合う足の隙間（x=0）の真上にも、底板が残っていること。
+        # 底が足の上端ちょうどだと、この隙間が小部屋まで貫通する。
+        for divisions in ((1, 1), (3, 1)):
+            storage = gridfinity.storage_bin(2, 1, 6, divisions=divisions, lip=False)
+            for z in (4.8, 5.2, 5.5):
+                assert storage.is_inside((0.0, 0.0, z)), (divisions, z)
+            # 底板の上は空き（物が置ける）。
+            assert not storage.is_inside((0.0, 0.0, 6.0)), divisions
+
     def test_bin_volume_orders(self):
         hollow = gridfinity.storage_bin(1, 1, 3).volume
         divided = gridfinity.storage_bin(1, 1, 3, divisions=(2, 2)).volume

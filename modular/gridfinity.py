@@ -26,6 +26,11 @@ PLATE_HEIGHT = sum(depth for depth, _ in PLATE_STEPS)
 # 幅0の稜線はソリッドとして壊れやすく印刷もできないので、片側この幅だけ平らに残す。
 RIDGE_FLAT = 0.2
 
+# 小部屋の底板の厚さ（足の上端から）。複数セルのビンでは、隣り合う足の間に
+# 足の上端まで続く隙間（上端で0.5 mm）が通る。小部屋の底がちょうど足の上端だと、
+# その真上の底が抜けて、ビンの底面まで貫通するスリットになる。
+FLOOR_THICKNESS = 0.8
+
 # 小部屋の最小の幅。これ未満は物が入らず、底の丸めも作れない。
 MIN_ROOM = 5.0
 
@@ -228,7 +233,7 @@ def storage_bin(
     width = nx * PITCH - CLEARANCE
     depth = ny * PITCH - CLEARANCE
     height = units * HEIGHT_UNIT
-    if height <= FOOT_HEIGHT + 2:
+    if height <= FOOT_HEIGHT + FLOOR_THICKNESS + 2:
         raise ValueError(f"高さが低すぎて中を掘れません: units={units}")
 
     foot = _stack(
@@ -240,7 +245,8 @@ def storage_bin(
         body = body + bd.Pos(cx, cy, 0) * foot
 
     if not solid:
-        for room in _rooms(width, depth, divisions, wall, FOOT_HEIGHT, height):
+        floor_top = FOOT_HEIGHT + FLOOR_THICKNESS
+        for room in _rooms(width, depth, divisions, wall, floor_top, height):
             body = body - room
     if lip:
         body = body + _stacking_lip(width, depth, wall, height)
