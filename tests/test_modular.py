@@ -52,6 +52,18 @@ class TestGridfinity:
             # 底板の上は空き（物が置ける）。
             assert not storage.is_inside((0.0, 0.0, 6.0)), divisions
 
+    def test_bin_with_eight_narrow_compartments(self):
+        storage = gridfinity.storage_bin(1, 1, 4, divisions=(8, 1), lip=False)
+        assert_sound(storage)
+        assert size(storage) == (41.5, 41.5, 28.0)
+        width = (41.5 - 2 * 1.2 - 7 * 1.2) / 8
+        for i in range(8):
+            x = -(41.5 - 2 * 1.2) / 2 + width / 2 + i * (width + 1.2)
+            assert not storage.is_inside((x, 0, 20))
+            assert storage.is_inside((x, 0, 5))
+            if i < 7:
+                assert storage.is_inside((x + width / 2 + 0.6, 0, 20))
+
     def test_bin_volume_orders(self):
         hollow = gridfinity.storage_bin(1, 1, 3).volume
         divided = gridfinity.storage_bin(1, 1, 3, divisions=(2, 2)).volume
