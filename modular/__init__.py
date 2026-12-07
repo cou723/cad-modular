@@ -1,6 +1,6 @@
 """Gridfinity・openGrid・openConnect の部品を、関数一つで返すライブラリ。
 
-使い方は ``python -m living --help`` と、各モジュールの関数の docstring を参照。
+使い方は各モジュールの関数の docstring を参照。書き出しは ``living.export``。
 """
 
 from . import gridfinity, openconnect, opengrid

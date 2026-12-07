@@ -4,7 +4,6 @@ import build123d as bd
 import pytest
 
 from living import export, gridfinity, openconnect, opengrid
-from living.__main__ import main
 
 
 def size(part: bd.Shape) -> tuple[float, float, float]:
@@ -178,14 +177,3 @@ class TestExport:
     def test_unknown_format_is_refused(self, tmp_path):
         with pytest.raises(ValueError):
             export(opengrid.board(1, 1), "tile", tmp_path, ("obj",))
-
-    def test_cli_builds_and_writes(self, tmp_path):
-        code = main(["opengrid-board", "1x1", "-o", str(tmp_path), "--formats", "step"])
-        assert code == 0
-        assert (tmp_path / "opengrid_board_1x1.step").exists()
-
-    def test_cli_reports_value_errors(self, tmp_path):
-        code = main(
-            ["gridfinity-bin", "1x1x3", "--divisions", "9x9", "-o", str(tmp_path)]
-        )
-        assert code == 2
