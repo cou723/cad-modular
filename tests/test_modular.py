@@ -3,7 +3,7 @@
 import build123d as bd
 import pytest
 
-from living import export, gridfinity, openconnect, opengrid
+from living import export, gridfinity, openconnect, opengrid, opengrid_snap
 
 
 def size(part: bd.Shape) -> tuple[float, float, float]:
@@ -119,6 +119,46 @@ class TestOpenGrid:
     def test_invalid_counts_are_refused(self):
         with pytest.raises(ValueError):
             opengrid.board(0, 2)
+
+
+class TestOpenGridSnap:
+    def test_snap_dimensions(self):
+        snap = opengrid_snap.snap()
+        assert_sound(snap)
+        # 本体 24.8 mm に、四辺の爪が 0.4 mm ずつ出る。高さはボードと同じ 6.8 mm。
+        assert size(snap) == (25.6, 25.6, 6.8)
+
+    def test_snap_volume_matches_the_source_model(self):
+        # 移植元（OpenSCAD の Symmetric・Full）を出力した体積。形の取り違えを検出する。
+        # 底の面取りぶん（約 6 mm3）だけ移植元より小さい。
+        assert opengrid_snap.snap().volume == pytest.approx(3714.13, rel=0.005)
+
+    def test_bottom_edge_is_chamfered_for_elephant_foot(self):
+        snap = opengrid_snap.snap()
+        c = opengrid_snap.BOTTOM_CHAMFER
+
+        def width_at(z):
+            slab = bd.Pos(0, 0, z) * bd.Box(60, 60, 0.01)
+            return (snap & slab).bounding_box().size.X
+
+        # 底面は面取りぶん細く、面取りの上端から本来の幅になる。
+        assert width_at(0.005) == pytest.approx(opengrid_snap.WIDTH - 2 * c, abs=0.05)
+        assert width_at(c + 0.1) == pytest.approx(opengrid_snap.WIDTH, abs=0.02)
+
+    @pytest.mark.parametrize("tile", [(0, 0), (1, 0), (-1, 1)])
+    def test_snap_fits_in_any_tile_of_a_board(self, tile):
+        board = opengrid.board(3, 3)
+        placed = bd.Pos(tile[0] * opengrid.UNIT, tile[1] * opengrid.UNIT, 0) * (
+            opengrid_snap.snap()
+        )
+        assert (board & placed).volume < 1e-3
+
+    @pytest.mark.parametrize("shift", [(0.2, 0, 0), (0, 0.2, 0), (0, 0, -0.2)])
+    def test_fit_check_can_fail(self, shift):
+        # 検査自体が働くことの確認。Snap をずらすと、爪や突起が壁へ食い込む。
+        board = opengrid.board(1, 1)
+        displaced = bd.Pos(*shift) * opengrid_snap.snap()
+        assert (board & displaced).volume > 1.0
 
 
 class TestOpenConnect:

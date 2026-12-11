@@ -2,8 +2,8 @@
 
 形状は fangpenlin/opengrid（MIT, https://makerrepo.com/r/fangpenlin/opengrid）の
 build123d 実装を、build123d 0.13 向けに書き直したもの。公式の openGrid 3D モデルとの
-寸法照合はしていない。標準の厚み 6.8 mm（Full）だけを扱い、4 mm の Lite ボードと
-スナップ類は含まない。印刷した実物との嵌合は未確認。
+寸法照合はしていない。標準の厚み 6.8 mm（Full）だけを扱い、4 mm の Lite ボードは
+含まない。ボードに押し込む Snap は ``opengrid_snap``。印刷した実物との嵌合は未確認。
 
 座標は XY 中心、Z=0 が底面、単位は mm。
 """
