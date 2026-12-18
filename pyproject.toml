@@ -1,0 +1,36 @@
+[project]
+name = "modular"
+version = "0.1.0"
+description = "build123d 用の Gridfinity・openGrid・openConnect の部品ライブラリ"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "build123d>=0.13,<0.14",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.19,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "modular"
+module-root = ""
+
+[dependency-groups]
+dev = [
+    "black==26.10.1",
+    "pylint==4.1.3",
+    "pytest>=9,<10",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.pylint.messages_control]
+# 部品の寸法を引数・変数で受ける関数が多いので、数の警告は外す。
+disable = [
+    "too-many-arguments",
+    "too-many-positional-arguments",
+    "too-many-locals",
+    "too-many-instance-attributes",
+]
