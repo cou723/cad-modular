@@ -1,9 +1,9 @@
-"""living ライブラリの寸法と、部品どうしの嵌合を実形状で確かめる。"""
+"""modular ライブラリの寸法と、部品どうしの嵌合を実形状で確かめる。"""
 
 import build123d as bd
 import pytest
 
-from living import export, gridfinity, openconnect, opengrid, opengrid_snap
+from modular import export, gridfinity, openconnect, opengrid, opengrid_snap
 
 
 def size(part: bd.Shape) -> tuple[float, float, float]:

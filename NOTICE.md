@@ -1,20 +1,20 @@
 # 第三者の成果物
 
-`living/` は次の成果物の寸法・形状を参考にし、または移植しています。
+`modular/` は次の成果物の寸法・形状を参考にし、または移植しています。
 
-## openConnect（`living/openconnect.py`）
+## openConnect（`modular/openconnect.py`）
 
 - mitufy 氏の OpenSCAD 実装 `lib/openconnect_lib.scad`（https://github.com/mitufy/opengrid-projects）を build123d に移したもの。
 - ライセンス: Creative Commons Attribution 4.0 International (CC BY 4.0)。変更しています（build123d への移植、一部機能の省略）。
 - openConnect は openGrid の David D 氏の設計で、同氏の MultiConnect に着想を得ています。
 
-## openGrid Snap（`living/opengrid_snap.py`）
+## openGrid Snap（`modular/opengrid_snap.py`）
 
 - mitufy 氏の OpenSCAD 実装 `lib/opengrid_snap_lib.scad`（https://github.com/mitufy/opengrid-projects）の、向きのない基本形（Symmetric・Full）を build123d に移したもの。
 - ライセンス: Creative Commons Attribution 4.0 International (CC BY 4.0)。変更しています（build123d への移植、Directional 型・Lite の厚み・ネジで広げる Snap・取り外し用の切り欠き・刻印の省略、底面外周の面取りの追加）。
 - 同氏の実装は、BlackjackDuck 氏の QuackWorks（https://github.com/AndyLevesque/QuackWorks）と Jan 氏の jp-embedded/opengrid に着想を得たと記されています。openGrid は David D 氏の設計です。
 
-## openGrid ボード（`living/opengrid.py`）
+## openGrid ボード（`modular/opengrid.py`）
 
 - fangpenlin 氏の build123d 実装 `opengrid`（https://makerrepo.com/r/fangpenlin/opengrid）の形状を、build123d 0.13 向けに書き直したもの。
 - ライセンス: MIT。
@@ -29,7 +29,7 @@
 
 - openGrid は David D 氏の設計（https://www.opengrid.world/）。
 
-## Gridfinity（`living/gridfinity.py`）
+## Gridfinity（`modular/gridfinity.py`）
 
 - Gridfinity は Zack Freedman 氏の設計。
 - 寸法と、足・リップ・ベースプレートの断面の組み立て方は、次の MIT ライセンスの実装を参考にしています（コードは書き直しています）。

@@ -10,7 +10,7 @@ FORMATS = ("step", "stl", "3mf")
 def export(
     part: bd.Shape,
     name: str,
-    out_dir: str | Path = "output/living",
+    out_dir: str | Path = "output/modular",
     formats: tuple[str, ...] = FORMATS,
 ) -> list[Path]:
     """``out_dir/name.<拡張子>`` に書き出し、書いたパスを返す。"""
