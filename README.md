@@ -64,4 +64,4 @@ uv run pytest
 
 ## ライセンス
 
-このリポジトリ独自のコードのライセンスは未定です。第三者の成果物に由来する部分の条件は [NOTICE.md](NOTICE.md) のとおりです（CC BY 4.0、MIT）。
+このリポジトリ独自のコードは MIT ライセンスです（[LICENSE](LICENSE)）。第三者の成果物に由来する部分の条件は [NOTICE.md](NOTICE.md) のとおりです（CC BY 4.0、MIT）。
